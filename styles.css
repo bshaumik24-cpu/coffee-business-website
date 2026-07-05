@@ -1,0 +1,387 @@
+/* =========================================================================
+   Kimuahs Mada Coffee Collective — Phase 1 stylesheet
+   Palette, type, and layout for a premium, minimal, Panama-focused one-pager.
+   ========================================================================= */
+
+:root {
+  /* Colors — warm neutral / quiet luxury palette */
+  --color-espresso: #2b1c14;
+  --color-espresso-dark: #1c120c;
+  --color-cream: #f8f3ea;
+  --color-cream-alt: #f1e8d8;
+  --color-gold: #b98a3d;
+  --color-gold-light: #d8b46a;
+  --color-accent: #8a3b2e; /* muted Panama-inspired brick/red, used sparingly */
+  --color-ink: #2b1c14;
+  --color-ink-soft: #5b4a3d;
+
+  /* Type */
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Layout */
+  --wrap-width: 1120px;
+  --header-height: 76px;
+}
+
+/* ------------------------------ Reset ---------------------------------- */
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  color: var(--color-espresso);
+  line-height: 1.15;
+  margin: 0 0 0.6em;
+  font-weight: 500;
+}
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+h3 { font-size: 1.15rem; margin-bottom: 0.4em; }
+p { margin: 0 0 1em; color: var(--color-ink-soft); }
+a { color: inherit; }
+ul { padding-left: 1.2em; }
+
+.wrap {
+  max-width: var(--wrap-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Every section id gets breathing room below the sticky header when jumped to */
+section[id] { scroll-margin-top: var(--header-height); }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--color-espresso);
+  color: var(--color-cream);
+  padding: 10px 16px;
+  z-index: 1000;
+}
+.skip-link:focus { left: 0; }
+
+/* ------------------------------ Buttons --------------------------------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 14px 26px;
+  border-radius: 2px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn-primary {
+  background: var(--color-gold);
+  color: var(--color-espresso-dark);
+}
+.btn-primary:hover { background: var(--color-gold-light); }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--color-espresso);
+  color: var(--color-espresso);
+}
+.btn-outline:hover { background: var(--color-espresso); color: var(--color-cream); }
+
+.btn-on-dark.btn-outline {
+  border-color: var(--color-cream);
+  color: var(--color-cream);
+}
+.btn-on-dark.btn-outline:hover {
+  background: var(--color-cream);
+  color: var(--color-espresso);
+}
+
+/* ------------------------------ Header ---------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248, 243, 234, 0.92);
+  backdrop-filter: saturate(150%) blur(6px);
+  border-bottom: 1px solid rgba(43, 28, 20, 0.08);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--color-espresso);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.logo span { display: block; font-size: 0.62em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-gold); }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.site-nav a {
+  text-decoration: none;
+  font-size: 0.92rem;
+  color: var(--color-ink);
+}
+.site-nav a:hover { color: var(--color-gold); }
+.nav-cta { padding: 10px 18px !important; font-size: 0.85rem !important; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--color-espresso);
+}
+
+/* ------------------------------ Hero ------------------------------------ */
+/*
+  No photography in Phase 1 — the hero background is a CSS gradient +
+  subtle line texture standing in for imagery. If you later add a real
+  hero photo, replace the "background" rule below with something like:
+  background: linear-gradient(rgba(28,18,12,.55), rgba(28,18,12,.7)), url("images/hero.jpg") center/cover;
+*/
+.hero {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(185, 138, 61, 0.25), transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(138, 59, 46, 0.25), transparent 55%),
+    repeating-linear-gradient(120deg, rgba(248,243,234,0.05) 0px, rgba(248,243,234,0.05) 1px, transparent 1px, transparent 26px),
+    var(--color-espresso);
+  color: var(--color-cream);
+  padding: 120px 0 96px;
+}
+.hero-inner { max-width: 760px; }
+.hero h1 { color: var(--color-cream); }
+.hero-lede { color: rgba(248, 243, 234, 0.85); font-size: 1.1rem; max-width: 620px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 28px 0 20px; }
+.hero-note { font-size: 0.85rem; color: rgba(248, 243, 234, 0.6); }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin-bottom: 14px;
+}
+.eyebrow-on-dark { color: var(--color-gold-light); }
+
+/* ------------------------------ Sections --------------------------------- */
+.section { padding: 88px 0; }
+.section-alt { background: var(--color-cream-alt); }
+.section-dark {
+  background: var(--color-espresso-dark);
+  color: var(--color-cream);
+}
+.section-dark h2 { color: var(--color-cream); }
+.section-lede { max-width: 680px; font-size: 1.05rem; }
+.on-dark { color: rgba(248, 243, 234, 0.8); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 28px;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 36px;
+}
+.feature-block {
+  border-top: 2px solid var(--color-gold);
+  padding-top: 18px;
+}
+
+.check-list { list-style: none; padding: 0; }
+.check-list li {
+  padding-left: 28px;
+  position: relative;
+  margin-bottom: 14px;
+  color: var(--color-ink-soft);
+}
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--color-gold);
+  border-radius: 50%;
+}
+
+.grid-2x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 36px;
+}
+.who-item {
+  border: 1px solid rgba(43, 28, 20, 0.14);
+  padding: 24px 20px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--color-espresso);
+  background: var(--color-cream);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 36px;
+}
+.step-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--color-gold);
+  margin-bottom: 8px;
+}
+
+.faq-list { margin-top: 32px; }
+.faq-item {
+  border-bottom: 1px solid rgba(43, 28, 20, 0.14);
+  padding: 18px 0;
+}
+.faq-item summary {
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--color-espresso);
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1em;
+  margin-right: 10px;
+  color: var(--color-gold);
+}
+.faq-item[open] summary::before { content: "\2212"; }
+.faq-item p { margin-top: 12px; margin-bottom: 0; }
+
+/* ------------------------------ Contact ---------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px;
+  margin-top: 36px;
+  align-items: start;
+}
+.contact-direct {
+  border-left: 2px solid var(--color-gold);
+  padding-left: 24px;
+}
+.contact-form {
+  display: grid;
+  gap: 10px;
+}
+.contact-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-top: 8px;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  padding: 12px 14px;
+  border: 1px solid rgba(43, 28, 20, 0.25);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  border-radius: 2px;
+}
+.contact-form button { margin-top: 16px; justify-self: start; }
+.secondary-cta-line { margin-top: 32px; font-size: 0.9rem; }
+.secondary-cta-line a { color: var(--color-accent); text-decoration: underline; }
+
+/* ------------------------------ Footer ------------------------------------ */
+.site-footer {
+  background: var(--color-espresso-dark);
+  color: rgba(248, 243, 234, 0.7);
+  padding: 48px 0;
+}
+.footer-inner { text-align: center; }
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--color-cream);
+  margin-bottom: 4px;
+}
+.footer-meta { font-size: 0.9rem; margin-bottom: 4px; }
+.footer-meta a { color: var(--color-gold-light); text-decoration: none; }
+.footer-copy { font-size: 0.78rem; margin-top: 16px; color: rgba(248, 243, 234, 0.45); }
+
+/* ============================ Responsive =============================== */
+@media (max-width: 900px) {
+  .two-col,
+  .three-col,
+  .grid-2x3,
+  .steps,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-direct {
+    border-left: none;
+    border-top: 2px solid var(--color-gold);
+    padding-left: 0;
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle { display: flex; }
+  .site-nav {
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--color-cream);
+    border-bottom: 1px solid rgba(43, 28, 20, 0.1);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 24px 28px;
+    gap: 18px;
+    display: none;
+  }
+  .site-nav.is-open { display: flex; }
+  .nav-cta { align-self: flex-start; }
+  .hero { padding: 96px 0 64px; }
+  .section { padding: 64px 0; }
+}
